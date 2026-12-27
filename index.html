@@ -384,7 +384,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Active Category Banner + Hair Length Guide (shown for hair categories) -->
           <div id="service-category-banner" class="grid grid-cols-1 items-center gap-6 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-5 lg:grid-cols-12">
             <div class="lg:col-span-5">
-              <img id="service-category-image" src="images/image_3.png" alt="Hair Cuts &amp; Styling at MINT Salon" loading="lazy" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="hair-cuts" src="images/image_3.png" alt="Hair Cuts &amp; Styling at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="hair-spa" src="images/image_4.png" alt="Hair Spa &amp; Treatments at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="hair-colour" src="images/image_5.png" alt="Hair Colour &amp; Makeover at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="hair-texture" src="images/image_6.png" alt="Hair Texture &amp; Smoothening at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="skincare" src="images/image_7.png" alt="Skincare &amp; Facials at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="hands-feet" src="images/image_8.png" alt="Hands &amp; Feet Manicure &amp; Pedicure at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="nails" src="images/image_9.png" alt="Nail Services &amp; Nail Art at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <img data-service-cat-img="makeup" src="images/image_10.png" alt="Makeup &amp; Bridal Services at MINT Salon" hidden onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full rounded-lg object-cover">
             </div>
             <div class="flex flex-col gap-4 lg:col-span-7">
               <div class="flex flex-col gap-1.5">
@@ -629,7 +636,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div id="gallery-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <!-- Populated by script for clean Lightbox indexing -->
+            <button type="button" data-gallery-index="0" data-gallery-caption="Boutique Salon Interior (Illustrative Demo Imagery)" onclick="openLightbox(0)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_1.png" alt="Boutique Salon Interior at MINT Salon Prahladnagar" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Salon Interior</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="1" data-gallery-caption="Precision Haircuts &amp; Blow Dry Styling (Illustrative Demo Imagery)" onclick="openLightbox(1)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_3.png" alt="Precision Haircuts &amp; Blow Dry Styling at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Haircuts &amp; Styling</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="2" data-gallery-caption="Dimensional Balayage &amp; Hair Colour (Illustrative Demo Imagery)" onclick="openLightbox(2)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_5.png" alt="Dimensional Balayage &amp; Hair Colour at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hair Colouring</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="3" data-gallery-caption="Restorative Hair Spa Rituals (Illustrative Demo Imagery)" onclick="openLightbox(3)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_4.png" alt="Restorative Hair Spa Rituals at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hair Spa</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="4" data-gallery-caption="Keratin &amp; Smoothening Care (Illustrative Demo Imagery)" onclick="openLightbox(4)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_6.png" alt="Keratin &amp; Smoothening Care at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hair Texture &amp; Smoothening</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="5" data-gallery-caption="Botanical Facials &amp; Skin Care (Illustrative Demo Imagery)" onclick="openLightbox(5)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_7.png" alt="Botanical Facials &amp; Skin Care at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Skincare &amp; Facials</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="6" data-gallery-caption="Spa Manicure &amp; Pedicure Suite (Illustrative Demo Imagery)" onclick="openLightbox(6)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_8.png" alt="Spa Manicure &amp; Pedicure Suite at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Manicure &amp; Pedicure</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="7" data-gallery-caption="Gel Nail Services &amp; Custom Art (Illustrative Demo Imagery)" onclick="openLightbox(7)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_9.png" alt="Gel Nail Services &amp; Custom Art at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nail Art</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+            <button type="button" data-gallery-index="8" data-gallery-caption="Bridal &amp; Occasion Makeup (Illustrative Demo Imagery)" onclick="openLightbox(8)" class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="images/image_10.png" alt="Bridal &amp; Occasion Makeup at MINT Salon" onerror="if(!this.dataset.fb){this.dataset.fb=1;const h=document.querySelector(&#39;#home img&#39;);if(h&amp;&amp;h.src)this.src=h.src;}" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="flex items-center justify-between gap-2 p-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bridal Makeup</span>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
           </div>
         </div>
       </section>
@@ -1130,8 +1199,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function renderActiveServiceCategory() {
       const cat = SERVICE_CATEGORIES.find((c) => c.id === activeServiceCatId) || SERVICE_CATEGORIES[0];
-      document.getElementById('service-category-image').src = cat.image;
-      document.getElementById('service-category-image').alt = `${cat.name} at MINT Salon`;
+      document.querySelectorAll('[data-service-cat-img]').forEach((imgEl) => {
+        imgEl.hidden = imgEl.dataset.serviceCatImg !== cat.id;
+      });
       document.getElementById('service-category-tag').textContent = cat.tag;
       document.getElementById('service-category-title').textContent = cat.name;
       document.getElementById('service-category-desc').textContent = cat.description;
@@ -1269,25 +1339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function renderGallery() {
-      const grid = document.getElementById('gallery-grid');
-      grid.innerHTML = GALLERY_ITEMS.map((item, idx) => `
-        <button
-          type="button"
-          onclick="openLightbox(${idx})"
-          class="group relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
-        >
-          <img
-            src="${item.src}"
-            alt="${item.caption}"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
-          >
-          <div class="flex items-center justify-between gap-2 p-4">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${item.title}</span>
-            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">zoom_in</span>
-          </div>
-        </button>
-      `).join('');
+      // Gallery cards are statically rendered in HTML so asset paths resolve reliably
     }
 
     function openLightbox(index) {
@@ -1302,10 +1354,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function updateLightboxView() {
       const item = GALLERY_ITEMS[activeGalleryIndex];
+      const card = document.querySelector(`#gallery-grid button[data-gallery-index="${activeGalleryIndex}"]`);
+      const cardImg = card ? card.querySelector('img') : null;
       const img = document.getElementById('lightbox-image');
-      img.src = item.src;
-      img.alt = item.caption;
-      document.getElementById('lightbox-caption').textContent = item.caption;
+      img.src = (cardImg && (cardImg.currentSrc || cardImg.src)) || item.src;
+      img.alt = (cardImg && cardImg.alt) || item.caption;
+      document.getElementById('lightbox-caption').textContent = (card && card.dataset.galleryCaption) || item.caption;
       document.getElementById('lightbox-counter').textContent = `${activeGalleryIndex + 1} / ${GALLERY_ITEMS.length}`;
     }
 
